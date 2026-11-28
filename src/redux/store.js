@@ -6,3 +6,9 @@ export const store = configureStore({
         cart: cartReducer,
     },
 });
+
+// Persist the cart to localStorage whenever its state changes.
+store.subscribe(() => {
+    const { items } = store.getState().cart;
+    localStorage.setItem("cart", JSON.stringify(items));
+});
