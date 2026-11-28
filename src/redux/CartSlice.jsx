@@ -4,7 +4,11 @@ const loadCartFromStorage = () => {
     const savedCart = localStorage.getItem("cart");
     if (savedCart) {
         try {
-            return JSON.parse(savedCart);
+            const parsedCart = JSON.parse(savedCart);
+            const items = Array.isArray(parsedCart) ? parsedCart : parsedCart?.items;
+            if (Array.isArray(items)) {
+                return { items };
+            }
         } catch (e) {
             console.error("Failed to parse cart from localStorage", e);
         }
