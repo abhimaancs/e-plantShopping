@@ -1,8 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
-    items: [],
+const loadCartFromStorage = () => {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+        try {
+            return JSON.parse(savedCart);
+        } catch (e) {
+            console.error("Failed to parse cart from localStorage", e);
+        }
+    }
+    return { items: [] };
 };
+
+const initialState = loadCartFromStorage();
 
 const cartSlice = createSlice({
     name: "cart",
